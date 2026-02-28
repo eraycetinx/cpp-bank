@@ -115,7 +115,7 @@ class Customer {
 Bank* BankOperation(){
   int input;
   string bankName;
-  Bank b;
+  Bank* b= new Bank();
   while(true) {
     cout<<"1-) Banka Olsutur\n2-) Banka Toplam Musterileri Sayisi\n3-) Bankadaki Toplam Para\n4-) Cikis\nSecim: ";
     if(input==4) break;
@@ -124,20 +124,20 @@ Bank* BankOperation(){
       case(1):
         cout<<"Banka ismi ne olsun: ";
         cin>>bankName;
-        b.setBankName(bankName);
+        b->setBankName(bankName);
         cout<<"Banka olsuturuldu"<<endl;
-        b.getBankInformation();
+        b->getBankInformation();
         break;
       case(2):
-        cout<<"Bankadaki toplam musteri sayisi: "<<b.getBankTotalCustomer();
+        cout<<"Bankadaki toplam musteri sayisi: "<<b->getBankTotalCustomer()<<endl;
         break;
       case (3):
-        cout<<"Bankadaki toplam para: "<<b.getBankTotalMoney();
+        cout<<"Bankadaki toplam para: "<<b->getBankTotalMoney()<<endl;
       default:
         cout<<"Gecersiz Islem"<<endl;
     }
   }
-  return &b;
+  return b;
 }
 
 Customer* customerOperation(Bank* bank) {
